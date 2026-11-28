@@ -189,6 +189,33 @@ footer{border-top:1px solid var(--line);padding-block:3rem;color:var(--muted);fo
 @media (max-width:860px){.foot{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.foot{grid-template-columns:1fr}}
 
+
+/* Motion: hero entrance, shore-to-ship route, scroll reveal, header shadow, hover states. All disabled under prefers-reduced-motion (rule at top). */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes slidein{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes reveal{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes flow{to{background-position:14px 0}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-4deg)}}
+.hero-copy>*{animation:rise .65s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy>*:nth-child(2){animation-delay:.08s}
+.hero-copy>*:nth-child(3){animation-delay:.16s}
+.hero-copy>*:nth-child(4){animation-delay:.24s}
+.hero-copy>*:nth-child(5){animation-delay:.32s}
+.hero .window{animation:slidein .85s cubic-bezier(.2,.7,.2,1) .3s both}
+.route .line{background-repeat:repeat-x;animation:flow .9s linear infinite}
+.route .ship{animation:bob 3.2s ease-in-out infinite;transform-origin:50% 70%}
+.pending{opacity:0}
+.in{animation:reveal .7s cubic-bezier(.2,.7,.2,1) backwards}
+header.bar{transition:box-shadow .25s ease}
+header.bar.scrolled{box-shadow:0 8px 24px -14px rgba(15,42,29,.35)}
+.card,.svc>div,.hl{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover,.svc>div:hover,.hl:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--signal) 55%,var(--line));box-shadow:0 16px 32px -20px rgba(15,42,29,.4)}
+.card .ic,.hl .ic{transition:background .25s ease,color .25s ease}
+.card:hover .ic,.hl:hover .ic{background:var(--accent);color:var(--accent-ink)}
+.svc>div .icon{transition:transform .25s ease}
+.svc>div:hover .icon{transform:scale(1.12)}
+.btn .arr{display:inline-block;transition:transform .2s ease}
+.btn:hover .arr{transform:translateX(4px)}
 </style>
 </head>
 <body>
@@ -233,7 +260,7 @@ footer{border-top:1px solid var(--line);padding-block:3rem;color:var(--muted);fo
       <a href="#careers">Careers</a>
       <a href="#contact">Contact Us</a>
     </nav>
-    <a class="btn btn-primary" href="#contact">Request a demo</a>
+    <a class="btn btn-primary" href="#contact">Request a demo <span class="arr" aria-hidden="true">→</span></a>
   </div>
 </header>
 
@@ -245,7 +272,7 @@ footer{border-top:1px solid var(--line);padding-block:3rem;color:var(--muted);fo
         <h1>Innovative software that <em>simplifies IT</em> and drives business growth.</h1>
         <p class="lede">GreenGenX delivers an integrated portfolio of software for the shipping industry and IT services for businesses, built by a team committed to cost-effective, efficient and quality solutions.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#contact">Request a demo</a>
+          <a class="btn btn-primary" href="#contact">Request a demo <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#products">Explore our products</a>
         </div>
         <div class="trust"><span>Cloud-based</span><span>Web &amp; mobile access</span><span>24/7 technical support</span></div>
@@ -262,7 +289,7 @@ footer{border-top:1px solid var(--line);padding-block:3rem;color:var(--muted);fo
           </div>
           <div class="win-main">
             <span class="lbl">AI-enabled · shore to ship</span>
-            <div class="route"><span>Shore</span><span class="line"></span><svg class="icon" style="color:var(--signal)"><use href="#i-ship"/></svg><span>Ship</span></div>
+            <div class="route"><span>Shore</span><span class="line"></span><svg class="icon ship" style="color:var(--signal)"><use href="#i-ship"/></svg><span>Ship</span></div>
             <div class="feeds">
               <div><svg class="icon"><use href="#i-pos"/></svg>Current ship positions</div>
               <div><svg class="icon"><use href="#i-cal"/></svg>Maintenance schedules</div>
@@ -332,7 +359,7 @@ footer{border-top:1px solid var(--line);padding-block:3rem;color:var(--muted);fo
             <details><summary>Key features</summary><ul>
               <li>Crew sign-on and sign-off details</li><li>Certification and training details</li><li>Crew document storage</li><li>Crew wages details</li><li>Cash management and meal accounting</li><li>Health details, facilities and emergency support</li><li>Daily database backups</li><li>Web browser and mobile app access</li><li>Search using metadata</li><li>No limit on file size</li><li>Easily customisable interface</li>
             </ul></details>
-            <div class="card-cta"><a class="btn btn-primary" href="http://3.110.174.10:8080/ship101app/#!/login">Try live demo</a><a class="btn btn-ghost" href="#contact">Request a demo</a></div>
+            <div class="card-cta"><a class="btn btn-primary" href="http://3.110.174.10:8080/ship101app/#!/login">Try live demo <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="#contact">Request a demo</a></div>
           </article>
           <article class="card">
             <div class="card-top"><span class="ic"><svg class="icon"><use href="#i-doc"/></svg></span><span class="abbr">DMS</span></div>
@@ -342,7 +369,7 @@ footer{border-top:1px solid var(--line);padding-block:3rem;color:var(--muted);fo
             <details><summary>Key features</summary><ul>
               <li>Secure cloud document storage</li><li>Format and version control</li><li>PDF, DOC, DOCX, JPEG and more</li><li>Metadata such as date and author</li><li>Document workflows and approvals</li><li>Collaboration features</li><li>Daily database backups</li><li>Web, mobile and tablet access</li><li>Search using metadata</li><li>No limit on file size</li><li>Subscription-based pricing</li>
             </ul></details>
-            <div class="card-cta"><a class="btn btn-primary" href="#contact">Request a demo</a></div>
+            <div class="card-cta"><a class="btn btn-primary" href="#contact">Request a demo <span class="arr" aria-hidden="true">→</span></a></div>
           </article>
           <article class="card">
             <div class="card-top"><span class="ic"><svg class="icon"><use href="#i-gear"/></svg></span><span class="abbr">PMS · AI</span></div>
@@ -352,7 +379,7 @@ footer{border-top:1px solid var(--line);padding-block:3rem;color:var(--muted);fo
             <details><summary>Key features</summary><ul>
               <li>Maintenance carried out at regular, planned intervals</li><li>Automatic task scheduling with less manual effort</li><li>Clear split between onboard and shore work</li><li>Multiple users at the same time</li><li>Built on cutting-edge technologies</li><li>Web browser and mobile app access</li><li>Easily customisable interface</li>
             </ul></details>
-            <div class="card-cta"><a class="btn btn-primary" href="http://3.110.174.10:8080/ship101app/#!/login">Try live demo</a><a class="btn btn-ghost" href="#contact">Request a demo</a></div>
+            <div class="card-cta"><a class="btn btn-primary" href="http://3.110.174.10:8080/ship101app/#!/login">Try live demo <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="#contact">Request a demo</a></div>
           </article>
         </div>
       </div>
@@ -368,7 +395,7 @@ footer{border-top:1px solid var(--line);padding-block:3rem;color:var(--muted);fo
             <details><summary>Key features</summary><ul>
               <li>Facility dashboard with all key features</li><li>Multiple item categories and items</li><li>Users notified when items are added</li><li>Priority handling for urgent demands</li><li>Purchase order for every approved demand</li><li>Invoice with every purchase order</li><li>Payments initiated against invoices</li><li>Every transaction recorded in reports</li><li>Subscription-based pricing</li>
             </ul></details>
-            <div class="card-cta"><a class="btn btn-primary" href="http://inprodemo.greengenx.com/inventory/#!/login">Try live demo</a><a class="btn btn-ghost" href="#contact">Request a demo</a></div>
+            <div class="card-cta"><a class="btn btn-primary" href="http://inprodemo.greengenx.com/inventory/#!/login">Try live demo <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="#contact">Request a demo</a></div>
           </article>
           <article class="card">
             <div class="card-top"><span class="ic"><svg class="icon"><use href="#i-id"/></svg></span><span class="abbr">EMS</span></div>
@@ -378,7 +405,7 @@ footer{border-top:1px solid var(--line);padding-block:3rem;color:var(--muted);fo
             <details><summary>Key features</summary><ul>
               <li>Employee details and document storage</li><li>Training details</li><li>Facilities provided to employees</li><li>Daily database backups</li><li>Web browser and mobile app access</li><li>Search using metadata</li><li>No limit on file size</li><li>Easily customisable interface</li>
             </ul></details>
-            <div class="card-cta"><a class="btn btn-primary" href="http://3.110.174.10:8080/ship101app/#!/login">Try live demo</a><a class="btn btn-ghost" href="#contact">Request a demo</a></div>
+            <div class="card-cta"><a class="btn btn-primary" href="http://3.110.174.10:8080/ship101app/#!/login">Try live demo <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="#contact">Request a demo</a></div>
           </article>
           <article class="card">
             <div class="card-top"><span class="ic"><svg class="icon"><use href="#i-cart"/></svg></span><span class="abbr">Anvikaa.com</span></div>
@@ -398,7 +425,7 @@ footer{border-top:1px solid var(--line);padding-block:3rem;color:var(--muted);fo
             <details><summary>Key features</summary><ul>
               <li>Intuitive design and personalised interactions</li><li>Offline access when connectivity is limited</li><li>Efficient search</li><li>Real-time chat and in-app support</li><li>Personalised notifications</li><li>Strong security and cross-platform support</li>
             </ul></details>
-            <div class="card-cta"><a class="btn btn-primary" href="#contact">Request a demo</a></div>
+            <div class="card-cta"><a class="btn btn-primary" href="#contact">Request a demo <span class="arr" aria-hidden="true">→</span></a></div>
           </article>
         </div>
       </div>
@@ -489,6 +516,30 @@ footer{border-top:1px solid var(--line);padding-block:3rem;color:var(--muted);fo
 
 <script>
 document.getElementById("contact-form").addEventListener("submit", e => { e.preventDefault(); document.getElementById("sent").hidden = false; });
+
+const header = document.querySelector("header.bar");
+const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if ("IntersectionObserver" in window && !reduceMotion) {
+  const selectors = [".sec-head", ".highlights .hl", ".about-copy", ".pillar", ".suite-head", ".card", ".svc-intro > p", ".svc > div", ".partner", ".careers .wrap > div:first-child", ".perks li", ".fact", "#contact-form"];
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.remove("pending");
+      entry.target.classList.add("in");
+      io.unobserve(entry.target);
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(selectors.join(",")).forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen: leave visible
+    const idx = [...el.parentElement.children].indexOf(el);
+    el.style.animationDelay = (idx % 4) * 70 + "ms";
+    el.classList.add("pending");
+    io.observe(el);
+  });
+}
 </script>
 </body>
 </html>
